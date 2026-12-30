@@ -23,21 +23,21 @@ header.site .wrap{display:flex;align-items:center;gap:12px;min-height:66px}
 .mark{width:40px;height:40px;border-radius:12px;background:var(--p);color:#fff;display:grid;place-items:center;flex:none}
 .brand span:last-child{overflow-wrap:anywhere}
 .nav{display:none;gap:2px}
-.nav a{padding:8px 12px;border-radius:10px;font-weight:600;font-size:.88rem;color:var(--mut);white-space:nowrap}
+.nav a{padding:11px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px;font-weight:600;font-size:.88rem;color:var(--mut);white-space:nowrap}
 .nav a:hover{background:var(--soft);color:var(--p)}
-.iconbtn{width:42px;height:42px;border:1px solid var(--line);background:#fff;border-radius:12px;display:grid;place-items:center;cursor:pointer;flex:none}
+.iconbtn{width:44px;height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;display:grid;place-items:center;cursor:pointer;flex:none}
 @media(min-width:1024px){.nav{display:flex}.menu{display:none}}
 .scrim{position:fixed;inset:0;background:rgba(10,30,20,.4);opacity:0;pointer-events:none;transition:.25s;z-index:40}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(320px,86vw);background:#fff;z-index:41;transform:translateX(105%);transition:transform .3s cubic-bezier(.22,.8,.24,1);padding:18px;overflow:auto;visibility:hidden}
 body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none;visibility:visible}
 .drawer .iconbtn{margin-left:auto}
-.drawer a{display:block;padding:13px 10px;border-bottom:1px solid var(--line);font-weight:700}
+.drawer a{display:block;padding:13px 10px;min-height:44px;border-bottom:1px solid var(--line);font-weight:700}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:.92rem;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s;text-align:center}
 .btn:hover{transform:translateY(-1px);box-shadow:var(--sh)}
 .btn.pri{background:var(--p);border-color:var(--p);color:#fff}
 .btn.soft{background:var(--tint);border-color:transparent;color:var(--p)}
 .btn.danger{color:#b42318;border-color:#f4c7c3}
-.btn.sm{min-height:36px;padding:6px 12px;font-size:.82rem;border-radius:10px}
+.btn.sm{min-height:44px;padding:6px 12px;font-size:.82rem;border-radius:10px}
 .hero{background:radial-gradient(900px 420px at 90% -10%,var(--tint),transparent),var(--soft);padding:44px 0 52px;border-bottom:1px solid var(--line)}
 .hero .wrap{display:grid;gap:30px;align-items:center}
 @media(min-width:900px){.hero{padding:76px 0}.hero .wrap{grid-template-columns:1.15fr .85fr}}
@@ -65,7 +65,7 @@ section.sec:nth-of-type(odd){background:var(--soft)}
 input,select,textarea{width:100%;background:#fff;border:1px solid #d5dfda;border-radius:11px;padding:11px 13px;min-height:44px}
 textarea{min-height:92px;resize:vertical}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px}
-.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 15px;font-size:.83rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 15px;min-height:44px;font-size:.83rem;font-weight:700;cursor:pointer;white-space:nowrap}
 .chip.on{background:var(--p);border-color:var(--p);color:#fff}
 .meds{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
 .med{display:flex;gap:13px;align-items:center;padding:14px}
@@ -116,6 +116,31 @@ input[type=checkbox]{width:auto;min-height:0}
 .back{position:fixed;right:14px;bottom:86px;z-index:50}
 #printarea{display:none}
 @media print{body>*{display:none!important}body>#printarea{display:block!important}#printarea img{width:100%;max-height:270mm;object-fit:contain}@page{size:A4;margin:8mm}}
+:root{--btnr:12px;--secpad:56px;--secbg:transparent;--cardbg:#fff;--fontfam:'Manrope',system-ui,-apple-system,'Segoe UI','Noto Sans Devanagari',sans-serif}
+body{font-family:var(--fontfam)}
+.btn{border-radius:var(--btnr)}
+.card{background:var(--cardbg)}
+section.sec{padding:var(--secpad) 0}
+body.secbg section.sec{background:var(--secbg)}
+body.card-flat .card{box-shadow:none}
+body.card-border .card{box-shadow:none;border-width:2px}
+body.card-soft .card{box-shadow:0 18px 40px -18px rgba(16,40,30,.35)}
+.logoimg{object-fit:contain;border-radius:10px;flex:none;background:#fff}
+body[data-header="colour"] header.site{background:var(--p);color:#fff}
+body[data-header="colour"] .nav a{color:#eafff5}
+body[data-header="dark"] header.site{background:#10261d;color:#fff}
+body[data-header="dark"] .nav a{color:#cfe3da}
+body.dark{--ink:#e8f2ee;--mut:#a9beb5;--line:#2a3d35;--bg:#0d1713;--soft:#13221b;--tint:#1a2f26;--cardbg:#16241e}
+body.dark header.site{background:rgba(13,23,19,.94)}
+body.dark .drawer,body.dark .iconbtn,body.dark input,body.dark select,body.dark textarea,body.dark .chip,body.dark .status,body.dark .dock{background:#16241e;color:var(--ink)}
+body.dark .empty{background:#16241e}
+body.dark[data-header="colour"] header.site{background:var(--p)}
+#admin{color:#14231d}
+#admin .card{background:#fff}
+.livewrap{margin-bottom:14px}
+.liveframe{width:100%;height:540px;border:1px solid var(--line);border-radius:16px;background:#fff}
+@media(max-width:700px){.liveframe{height:460px}}
+
 </style>
 </head>
 <body>
@@ -2445,9 +2470,17 @@ function norm(d){
   store:pick(d.store,'name tagline owner holder address phone whatsapp email open close weeklyOff mapLink liveUrl dl20 dl21 dlOther dlValid',{name:'Medical Store',tagline:'Genuine medicines, trusted care'}),
   header:str(d.header),footer:str(d.footer),stockDate:str(d.stockDate),
   social:pick(d.social,'facebook instagram youtube')};
- o.store.ownerPhoto=img(d.store&&d.store.ownerPhoto);
+ o.store.ownerPhoto=img(d.store&&d.store.ownerPhoto);o.store.logo=img(d.store&&d.store.logo);o.store.logoSize=Math.min(72,Math.max(24,Number(d.store&&d.store.logoSize)||40));
  var t=d.theme||{};
- o.theme={primary:/^#[0-9a-f]{6}$/i.test(t.primary)?t.primary:'#0b7a53',accent:/^#[0-9a-f]{6}$/i.test(t.accent)?t.accent:'#f59e0b',font:Math.min(20,Math.max(14,Number(t.font)||16))};
+ o.theme={primary:/^#[0-9a-f]{6}$/i.test(t.primary)?t.primary:'#0b7a53',accent:/^#[0-9a-f]{6}$/i.test(t.accent)?t.accent:'#f59e0b',font:Math.min(20,Math.max(16,Number(t.font)||16)),
+ fontFamily:['manrope','system','serif','rounded'].indexOf(t.fontFamily)>=0?t.fontFamily:'manrope',
+ btnRadius:Math.min(28,Math.max(0,Number(t.btnRadius==null?12:t.btnRadius))),
+ cardStyle:['normal','flat','border','soft'].indexOf(t.cardStyle)>=0?t.cardStyle:'normal',
+ spacing:['compact','normal','airy'].indexOf(t.spacing)>=0?t.spacing:'normal',
+ headerStyle:['light','colour','dark'].indexOf(t.headerStyle)>=0?t.headerStyle:'light',
+ heroBg:/^#[0-9a-f]{6}$/i.test(t.heroBg)?t.heroBg:'#eef7f2',heroImage:img(t.heroImage),
+ sectionBg:/^#[0-9a-f]{6}$/i.test(t.sectionBg)?t.sectionBg:'#f4faf7',sectionBgOn:!!t.sectionBgOn,
+ mode:t.mode==='dark'?'dark':'light'};
  o.pharm=list(d.pharm).map(function(p){var x=pick(p,'name reg timing');x.photo=img(p.photo);x.id=safeId(p.id);return x});
  if(!o.pharm.length)o.pharm=[{id:uid(),name:'',reg:'',timing:'',photo:''}];
  o.notices=list(d.notices).map(function(n){var x=pick(n,'title text date');x.id=safeId(n.id);return x});
@@ -2492,7 +2525,19 @@ function initials(n){return E((n||'').replace(/^(dr|mr|mrs|ms|shri|smt)\.?\s+/i,
 function avatar(src,name){return src?'<img class="avatar" loading="lazy" src="'+src+'" alt="'+E(name)+'">':'<div class="avatar" aria-hidden="true">'+initials(name)+'</div>'}
 function link(href,label,cls){if(!href)return'';return '<a class="'+(cls||'btn')+'" href="'+E(href)+'"'+(/^http/.test(href)?' target="_blank" rel="noopener"':'')+'>'+E(label)+'</a>'}
 function fact(l,v){return v?'<div><dt class="label">'+l+'</dt><dd class="val">'+E(v)+'</dd></div>':''}
-function theme(){var r=document.documentElement.style;r.setProperty('--p',D.theme.primary);r.setProperty('--a',D.theme.accent);r.setProperty('--fs',D.theme.font+'px');var m=$('meta[name=theme-color]');if(m)m.content=D.theme.primary;document.title=D.store.name}
+var visitorMode='';
+function safeColour(hex){var n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;
+ var lum=function(r,g,b){var f=function(c){c/=255;return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4)};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
+ while(1.05/(lum(r,g,b)+.05)<4.5&&r+g+b>30){r=Math.round(r*.88);g=Math.round(g*.88);b=Math.round(b*.88)}
+ return '#'+[r,g,b].map(function(c){return c.toString(16).padStart(2,'0')}).join('')}
+function theme(){var r=document.documentElement.style,t=D.theme;r.setProperty('--p',safeColour(t.primary));r.setProperty('--a',t.accent);r.setProperty('--fs',t.font+'px');
+ r.setProperty('--btnr',t.btnRadius+'px');r.setProperty('--secpad',t.spacing==='compact'?'34px':t.spacing==='airy'?'78px':'56px');r.setProperty('--secbg',t.sectionBg);
+ r.setProperty('--fontfam',{manrope:"'Manrope',system-ui,sans-serif",system:"system-ui,-apple-system,'Segoe UI',sans-serif",serif:"Georgia,'Times New Roman',serif",rounded:"'Comic Sans MS','Chalkboard SE',system-ui,sans-serif"}[t.fontFamily]);
+ document.body.dataset.header=t.headerStyle;document.body.classList.toggle('secbg',!!t.sectionBgOn);
+ document.body.classList.remove('card-flat','card-border','card-soft');if(t.cardStyle!=='normal')document.body.classList.add('card-'+t.cardStyle);
+ document.body.classList.toggle('dark',(visitorMode||t.mode)==='dark');
+ var m=$('meta[name=theme-color]');if(m)m.content=t.primary;document.title=D.store.name;
+ var f=$('link[rel="icon"]');if(D.store.logo){if(!f){f=document.createElement('link');f.rel='icon';document.head.appendChild(f)}f.href=D.store.logo}else if(f)f.remove()}
 
 /* ---------- QR ---------- */
 function drawQR(cv,text,size){var q=qrcode(0,'M');q.addData(text);q.make();var n=q.getModuleCount(),c=Math.floor(size/(n+8)),px=c*(n+8),x=cv.getContext('2d');cv.width=cv.height=px;x.fillStyle='#fff';x.fillRect(0,0,px,px);x.fillStyle='#000';for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+4)*c,(r+4)*c,c,c)}
@@ -2532,7 +2577,7 @@ function secHTML(s){
  } else {
   h='<div class="'+(s.image&&s.body?'two':'')+'">'+(s.image?'<img class="cimg" loading="lazy" src="'+s.image+'" alt="'+E(s.title)+'">':'')+(s.body||url(s.btnLink)?'<div class="card"><p class="pre">'+E(s.body)+'</p>'+(url(s.btnLink)?'<div class="actions">'+link(url(s.btnLink),s.btnText||'Open','btn pri')+'</div>':'')+'</div>':'')+'</div>';
  }
- return '<section class="sec" id="s-'+s.id+'"><div class="wrap js-r"><div class="head"><h2>'+E(s.title)+'</h2>'+(s.sub?'<p class="sub">'+E(s.sub)+'</p>':'')+'</div>'+h+'</div></section>';
+ var cta=(tel()||wa())&&s.type!=='contact'?'<div class="actions">'+link(tel(),'Call karein','btn pri')+link(wa(),'WhatsApp karein')+'</div>':'';return '<section class="sec" id="s-'+s.id+'"><div class="wrap js-r"><div class="head"><h2>'+E(s.title)+'</h2>'+(s.sub?'<p class="sub">'+E(s.sub)+'</p>':'')+'</div>'+h+cta+'</div></section>';
 }
 function drawMeds(){var box=$('#meds');if(!box)return;var q=view.q.trim().toLowerCase();
  var a=D.meds.filter(function(m){return(!view.cat||m.cat.trim()===view.cat)&&(!view.stat||m.status===view.stat)&&(!q||(m.name+' '+m.company+' '+m.cat+' '+m.note).toLowerCase().indexOf(q)>=0)}).sort(function(x,y){return x.name.localeCompare(y.name)});
@@ -2544,18 +2589,18 @@ function renderSite(){
  var nav=secs.map(function(s){return '<a href="#s-'+s.id+'" data-go="s-'+s.id+'">'+E(s.title)+'</a>'}).join('');
  var short={licence:'Licence',stock:'Medicines',notices:'Notices',about:'About',contact:'Contact',qr:'QR Code'};
  var top=secs.map(function(s){return '<a href="#s-'+s.id+'" data-go="s-'+s.id+'">'+E(short[s.type]&&s.title===defSection(s.type).title?short[s.type]:s.title)+'</a>'}).join('');
- var brand='<a class="brand" href="#top" data-go="top"><span class="mark">'+icon('cross')+'</span><span>'+E(st.name)+'</span></a>';
+ var brand='<a class="brand" href="#top" data-go="top">'+(st.logo?'<img class="logoimg" src="'+st.logo+'" alt="" style="width:'+st.logoSize+'px;height:'+st.logoSize+'px">':'<span class="mark">'+icon('cross')+'</span>')+'<span>'+E(st.name)+'</span></a>';
  var o=openNow(),p=D.pharm[0];
  var dock=(tel()?link(tel(),'Call','btn pri'):'')+link(wa(),'WhatsApp','btn soft')+link(url(st.mapLink),'Directions');
  var social=Object.keys(D.social).map(function(k){return link(url(D.social[k]),k.charAt(0).toUpperCase()+k.slice(1),'soc')}).join('');
  document.body.classList.toggle('hasdock',!!dock);
  $('#root').innerHTML=(D.header?'<div class="topbar">'+E(D.header)+'</div>':'')+
- '<header class="site" id="top"><div class="wrap">'+brand+'<nav class="nav">'+top+'</nav><button class="iconbtn menu" aria-label="Open menu">'+icon('menu')+'</button></div></header><div class="scrim"></div><aside class="drawer" aria-label="Menu"><button class="iconbtn" aria-label="Close menu">'+icon('x')+'</button>'+nav+'</aside>'+
- '<main><div class="hero"><div class="wrap"><div>'+(o===null?'':'<div class="status'+(o?'':' off')+'"><i></i>'+(o?'Open now':'Closed now')+' · '+E(hours())+'</div>')+'<h1>'+E(st.name)+'</h1><p class="tag">'+E(st.tagline)+'</p><div class="actions"><a class="btn pri" href="#s-stock" data-go="s-stock">Check medicine stock</a>'+link(tel(),'Call us')+link(wa(),'WhatsApp')+link(url(st.mapLink),'Directions')+'</div></div>'+
+ '<header class="site" id="top"><div class="wrap">'+brand+'<nav class="nav">'+top+'</nav><button class="iconbtn" id="modebtn" aria-label="Dark ya light mode">'+((visitorMode||D.theme.mode)==='dark'?'☀':'☾')+'</button><button class="iconbtn menu" aria-label="Open menu">'+icon('menu')+'</button></div></header><div class="scrim"></div><aside class="drawer" aria-label="Menu"><button class="iconbtn" aria-label="Close menu">'+icon('x')+'</button>'+nav+'</aside>'+
+ '<main><div class="hero" style="background:'+(D.theme.heroImage?'linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,.88)),url('+D.theme.heroImage+') center/cover':D.theme.heroBg)+'">'+'<div class="wrap"><div>'+(o===null?'':'<div class="status'+(o?'':' off')+'"><i></i>'+(o?'Open now':'Closed now')+' · '+E(hours())+'</div>')+'<h1>'+E(st.name)+'</h1><p class="tag">'+E(st.tagline)+'</p><div class="actions"><a class="btn pri" href="#s-stock" data-go="s-stock">Check medicine stock</a>'+link(tel(),'Call us')+link(wa(),'WhatsApp')+link(url(st.mapLink),'Directions')+'</div></div>'+
  '<div class="card idcard"><div class="person">'+avatar(p.photo,p.name)+'<div><div class="label">Registered Pharmacist</div><div class="val">'+E(p.name||'—')+'</div><div class="label">Reg. No. '+E(p.reg||'—')+'</div></div></div><dl class="facts mt">'+fact('DL No. (Form 20)',st.dl20||'—')+fact('DL No. (Form 21)',st.dl21||'—')+fact('Licence holder',st.holder||'—')+'</dl></div></div></div>'+
  secs.map(secHTML).join('')+'</main><footer class="site"><div class="wrap"><b>'+E(st.name)+'</b><p>'+E(st.address)+'</p><p>'+E([st.dl20&&'DL Form 20: '+st.dl20,st.dl21&&'DL Form 21: '+st.dl21].filter(Boolean).join('  |  '))+'</p>'+(D.footer?'<p class="pre mt">'+E(D.footer)+'</p>':'')+'<div class="links">'+social+link(tel(),'Call','x')+link(url(st.mapLink),'Map','x')+'</div><div class="copy">© '+new Date().getFullYear()+' '+E(st.name)+'. All rights reserved.</div></div></footer>'+(dock?'<div class="dock">'+dock+'</div>':'');
  var body=document.body;body.classList.remove('open');fitNav();
- $('.menu').onclick=function(){body.classList.add('open')};
+ $('.menu').onclick=function(){body.classList.add('open')};$('#modebtn').onclick=function(){visitorMode=document.body.classList.contains('dark')?'light':'dark';theme();this.textContent=visitorMode==='dark'?'☀':'☾'};
  $('.scrim').onclick=$('.drawer .iconbtn').onclick=function(){body.classList.remove('open')};
  $$('[data-go]').forEach(function(a){a.onclick=function(e){e.preventDefault();body.classList.remove('open');var t=document.getElementById(a.dataset.go);if(t){t.querySelectorAll('.js-r').forEach(function(x){x.classList.add('seen')});t.scrollIntoView({behavior:'smooth'})}}});
  var q=$('#q');if(q){q.oninput=function(){view.q=q.value;view.n=24;drawMeds()};$('#fs').onchange=function(){view.stat=this.value;view.n=24;drawMeds()}}
@@ -2581,7 +2626,8 @@ function set(path,v){var k=path.split('.'),last=k.pop();k.reduce(function(o,x){r
 function F(label,path,type,extra){var v=get(path);
  if(type==='area')return '<label class="f"><span>'+label+'</span><textarea data-k="'+path+'">'+E(v)+'</textarea></label>';
  return '<label class="f"><span>'+label+'</span><input type="'+(type||'text')+'" data-k="'+path+'" value="'+E(v)+'" '+(extra||'')+'></label>'}
-function P(label,path){var v=get(path);return '<div class="photo">'+(v?'<img class="avatar" src="'+v+'" alt="">':'<div class="avatar">+</div>')+'<div><div class="label">'+label+'</div><div class="row"><label class="btn sm soft">Photo chunein<input type="file" accept="image/*" data-photo="'+path+'" hidden></label>'+(v?'<button class="btn sm danger" data-act="nophoto" data-path="'+path+'">Hatayein</button>':'')+'</div></div></div>'}
+function S(label,path,opts){var v=get(path);return '<label class="f"><span>'+label+'</span><select data-k="'+path+'">'+opts.map(function(o){return '<option value="'+o[0]+'"'+(v===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label>'}
+function P(label,path){var v=get(path);return '<div class="photo">'+(v?'<img class="avatar" src="'+v+'" alt=""'+(path==='store.logo'?' style="width:'+D.store.logoSize+'px;height:'+D.store.logoSize+'px;object-fit:contain;background:#fff"':'')+'>':'<div class="avatar">+</div>')+'<div><div class="label">'+label+'</div><div class="row"><label class="btn sm soft">Photo chunein<input type="file" accept="image/*" data-photo="'+path+'" hidden></label>'+(v?'<button class="btn sm danger" data-act="nophoto" data-path="'+path+'">Hatayein</button>':'')+'</div></div></div>'}
 function card(t,h){return '<div class="card"><h4>'+t+'</h4>'+h+'</div>'}
 function move(i,n,act){return '<button class="btn sm" data-act="'+act+'" data-i="'+i+'" data-d="-1"'+(i?'':' disabled')+' aria-label="Upar">↑</button><button class="btn sm" data-act="'+act+'" data-i="'+i+'" data-d="1"'+(i<n-1?'':' disabled')+' aria-label="Neeche">↓</button>'}
 function missing(){var s=D.store,m=[];if(!s.name.trim()||s.name==='Medical Store')m.push('Dukaan ka asli naam');if(!s.dl20.trim()&&!s.dl21.trim())m.push('Drug licence number (Form 20/21)');if(!s.holder.trim())m.push('Licence holder ka naam');if(!s.address.trim())m.push('Dukaan ka poora pata');D.pharm.forEach(function(p,i){var n=D.pharm.length>1?' '+(i+1):'';if(!p.name.trim())m.push('Pharmacist'+n+' ka naam');if(!p.reg.trim())m.push('Pharmacist'+n+' ka registration number');if(!p.photo)m.push('Pharmacist'+n+' ki photo')});if(!D.meds.length)m.push('Medicine stock list');if(!liveUrl())m.push('Website ka live URL (QR ke liye)');return m}
@@ -2589,7 +2635,7 @@ function stale(){return !D.stockDate||(new Date(today())-new Date(D.stockDate))/
 var medQ='',medN=20;
 var TABS={store:'Dukaan',licence:'Licence & Pharmacist',meds:'Medicines',notices:'Notices',sections:'Sections',design:'Design',qr:'QR Code'};
 var PANES={
- store:function(){return card('Dukaan ki jaankari','<div class="fg">'+F('Dukaan ka naam','store.name')+F('Tagline','store.tagline')+F('Owner ka naam','store.owner')+F('Phone','store.phone','tel')+F('WhatsApp number','store.whatsapp','tel')+F('Email','store.email','email')+F('Khulne ka samay','store.open','time')+F('Band hone ka samay','store.close','time')+'<label class="f"><span>Weekly off</span><select data-k="store.weeklyOff">'+[''].concat(DAYS).map(function(d){return '<option value="'+d+'"'+(D.store.weeklyOff===d?' selected':'')+'>'+(d||'Koi nahi')+'</option>'}).join('')+'</select></label></div>'+F('Poora pata','store.address','area')+F('Google Map link','store.mapLink','url')+P('Owner ki photo','store.ownerPhoto'))+
+ store:function(){return card('Logo',P('Dukaan ka logo','store.logo')+F('Logo size ('+D.store.logoSize+'px)','store.logoSize','range','min="24" max="72" step="2"')+'<p class="hint">Logo website ke header me dikhega aur browser tab ki chhoti photo (favicon) bhi yahi banegi.</p>')+card('Dukaan ki jaankari','<div class="fg">'+F('Dukaan ka naam','store.name')+F('Tagline','store.tagline')+F('Owner ka naam','store.owner')+F('Phone','store.phone','tel')+F('WhatsApp number','store.whatsapp','tel')+F('Email','store.email','email')+F('Khulne ka samay','store.open','time')+F('Band hone ka samay','store.close','time')+'<label class="f"><span>Weekly off</span><select data-k="store.weeklyOff">'+[''].concat(DAYS).map(function(d){return '<option value="'+d+'"'+(D.store.weeklyOff===d?' selected':'')+'>'+(d||'Koi nahi')+'</option>'}).join('')+'</select></label></div>'+F('Poora pata','store.address','area')+F('Google Map link','store.mapLink','url')+P('Owner ki photo','store.ownerPhoto'))+
   card('Social links','<div class="fg">'+F('Facebook','social.facebook','url')+F('Instagram','social.instagram','url')+F('YouTube','social.youtube','url')+'</div>')},
  licence:function(){return card('Drug licence','<div class="fg">'+F('Licence number (Form 20)','store.dl20')+F('Licence number (Form 21)','store.dl21')+F('Licence holder ka naam','store.holder')+F('Valid up to','store.dlValid','date')+'</div>'+F('Anya licence (20B, 21B aadi)','store.dlOther'))+
   D.pharm.map(function(p,i){return card('Registered pharmacist '+(D.pharm.length>1?i+1:''),'<div class="fg">'+F('Naam','pharm.'+i+'.name')+F('Registration number','pharm.'+i+'.reg')+F('Duty ka samay','pharm.'+i+'.timing')+'</div>'+P('Pharmacist ki photo','pharm.'+i+'.photo')+(D.pharm.length>1?'<button class="btn sm danger" data-act="delph" data-i="'+i+'">Pharmacist delete karein</button>':''))}).join('')+'<button class="btn soft" data-act="addph">+ Dusra pharmacist</button>'},
@@ -2599,7 +2645,15 @@ var PANES={
  sections:function(){var have={};D.sections.forEach(function(s){have[s.type]=1});
   return card('Naya section','<div class="row"><select id="newsec" style="flex:1;min-width:180px">'+Object.keys(TYPES).filter(function(t){return t==='custom'||!have[t]}).reverse().map(function(t){return '<option value="'+t+'">'+TYPES[t]+'</option>'}).join('')+'</select><button class="btn pri" data-act="addsec">Add</button></div>')+
   D.sections.map(function(s,i){var p='sections.'+i+'.';return '<div class="item"><div class="label" style="margin-bottom:8px">'+TYPES[s.type]+(LOCKED[s.type]?' · UP niyam ke liye zaroori':'')+'</div><div class="fg">'+F('Heading',p+'title')+F('Chhoti line',p+'sub')+'</div>'+(s.type==='about'||s.type==='custom'?F('Text',p+'body','area'):'')+(s.type==='custom'?P('Section ki photo',p+'image')+'<div class="fg">'+F('Button ka naam',p+'btnText')+F('Button ka link',p+'btnLink','url')+'</div>':'')+'<div class="row">'+move(i,D.sections.length,'movs')+(LOCKED[s.type]?'':'<label class="row"><input type="checkbox" data-k="'+p+'visible"'+(s.visible?' checked':'')+'> Website par dikhayein</label><button class="btn sm danger" data-act="dels" data-i="'+i+'">Delete</button>')+'</div></div>'}).join('')},
- design:function(){return card('Theme','<div class="row" style="margin-bottom:14px">'+Object.keys(PRESETS).map(function(k){return '<button class="btn sm" data-act="preset" data-i="'+k+'"><span style="width:14px;height:14px;border-radius:50%;background:'+PRESETS[k][0]+'"></span>'+k+'</button>'}).join('')+'</div><div class="fg">'+F('Main colour','theme.primary','color')+F('Highlight colour','theme.accent','color')+'</div>'+F('Font size ('+D.theme.font+'px)','theme.font','range','min="14" max="20" step="1"'))+
+ design:function(){return card('Logo',P('Dukaan ka logo','store.logo')+F('Logo size ('+D.store.logoSize+'px)','store.logoSize','range','min="24" max="72" step="2"'))+
+  card('Theme','<div class="row" style="margin-bottom:14px">'+Object.keys(PRESETS).map(function(k){return '<button class="btn sm" data-act="preset" data-i="'+k+'"><span style="width:14px;height:14px;border-radius:50%;background:'+PRESETS[k][0]+'"></span>'+k+'</button>'}).join('')+'</div><div class="fg">'+F('Main colour','theme.primary','color')+F('Highlight colour','theme.accent','color')+'</div>'+F('Font size ('+D.theme.font+'px)','theme.font','range','min="16" max="20" step="1"')+
+  '<div class="fg">'+S('Font','theme.fontFamily',[['manrope','Modern (Manrope)'],['system','Phone ka font'],['serif','Classic serif'],['rounded','Gol font']])+
+  S('Mode','theme.mode',[['light','Light mode'],['dark','Dark mode']])+
+  S('Header style','theme.headerStyle',[['light','Safed header'],['colour','Rangin header'],['dark','Gehera header']])+
+  S('Card style','theme.cardStyle',[['normal','Aam card'],['flat','Bina parchaai'],['border','Moti kinari'],['soft','Gehri parchaai']])+
+  S('Spacing','theme.spacing',[['compact','Kam jagah'],['normal','Aam'],['airy','Zyada khula']])+'</div>'+
+  F('Button golai ('+D.theme.btnRadius+'px)','theme.btnRadius','range','min="0" max="28" step="2"'))+
+  card('Hero aur section background','<div class="fg">'+F('Hero background colour','theme.heroBg','color')+F('Section background colour','theme.sectionBg','color')+'</div><label class="row" style="margin-bottom:12px"><input type="checkbox" data-k="theme.sectionBgOn"'+(D.theme.sectionBgOn?' checked':'')+'> Section background colour lagayein</label>'+P('Hero background photo','theme.heroImage')+'<p class="hint">Hero photo lagane par upar halki safed parat rahegi taaki text saaf padha jaye.</p>')+
   card('Header aur footer',F('Sabse upar ki patti ka text (khali chhodne par nahi dikhegi)','header')+F('Footer text','footer','area'))+
   card('Admin PIN','<p class="hint">PIN set karne par admin panel kholne se pehle poochha jayega.</p><div class="row"><input id="pin" type="password" inputmode="numeric" placeholder="'+(D.pin?'Naya PIN':'4 ya zyada ank')+'" style="flex:1"><button class="btn pri" data-act="setpin">PIN set karein</button>'+(D.pin?'<button class="btn danger" data-act="nopin">PIN hatayein</button>':'')+'</div>')},
  qr:function(){return card('Counter ke liye QR code',F('Website ka live URL (jaise https://aapkistore.in)','store.liveUrl','url')+'<div id="qrarea"></div>')}
@@ -2614,8 +2668,8 @@ function editMed(i){var isNew=i<0,m=isNew?{id:uid(),name:'',company:'',cat:'',no
   $('#mdel',box).onclick=function(){m.photo='';$('#mprev',box).hidden=true};
   $('#mok',box).onclick=function(){$$('[data-m]',box).forEach(function(e){m[e.dataset.m]=e.value.trim()});if(!m.name){toast('Medicine ka naam likhein');return}if(isNew)D.meds.unshift(m);else D.meds[i]=m;touchStock();close();pane()};
  })}
-function shrink(file,done){if(!file)return;if(!/^image\//.test(file.type)){toast('Sirf photo file chunein');return}var u=URL.createObjectURL(file),im=new Image();
- im.onload=function(){var k=Math.min(1,560/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k)||1;c.height=Math.round(im.height*k)||1;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);done(c.toDataURL('image/jpeg',.82))};
+function shrink(file,done,alpha){if(!file)return;if(!/^image\//.test(file.type)){toast('Sirf photo file chunein');return}var u=URL.createObjectURL(file),im=new Image();
+ im.onload=function(){var k=Math.min(1,(alpha?900:560)/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k)||1;c.height=Math.round(im.height*k)||1;var x=c.getContext('2d');if(!alpha){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);done(alpha?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.82))};
  im.onerror=function(){URL.revokeObjectURL(u);toast('Yeh photo nahi khuli. JPG ya PNG chunein.')};im.src=u}
 function parseCSV(t){var rows=[],r=[],c='',q=false;t=t.replace(/^\uFEFF/,'');for(var i=0;i<t.length;i++){var ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}else if(ch==='\n'){r.push(c);rows.push(r);r=[];c=''}else if(ch!=='\r')c+=ch}if(c||r.length){r.push(c);rows.push(r)}return rows.filter(function(x){return x.join('').trim()})}
 function csvIn(file){var f=new FileReader();f.onload=function(){var rows=parseCSV(f.result),h=(rows.shift()||[]).map(function(x){return x.trim().toLowerCase()});if(h.indexOf('name')<0){toast('CSV ki pehli line mein "name" column chahiye');return}
@@ -2629,9 +2683,12 @@ function csvOut(){var q=function(v){v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;re
 function qrArea(){var b=$('#qrarea');if(!b)return;var u=liveUrl();if(!u){b.innerHTML='<div class="warn">Website publish karne ke baad uska poora address yahan likhein. QR code turant ban jayega.</div>';return}
  b.innerHTML='<p class="hint">QR mein sirf yeh address hai: <b style="overflow-wrap:anywhere">'+E(u)+'</b><br>Website update karne par yahi QR chalta rahega.</p><canvas id="aqr" style="width:220px;height:220px"></canvas><div class="row mt"><button class="btn pri" data-act="qrposter">Counter poster download</button><button class="btn" data-act="qrpng">Sirf QR download</button><button class="btn" data-act="qrprint">Print karein</button><a class="btn" target="_blank" rel="noopener" href="'+E(u)+'">Website khol kar jaanchein</a></div>';drawQR($('#aqr'),u,900)}
 function checklist(){var m=missing();$('#check').innerHTML=m.length?'<div class="warn"><b>Publish se pehle bharein:</b> '+E(m.join(', '))+'</div>':'<div class="warn ok"><b>Saari zaroori jaankari bhar di gayi hai.</b></div>'}
+var liveTimer;
+function livePreview(){var f=$('#liveframe');if(!f)return;try{f.srcdoc=buildHTML()}catch(e){}}
+function liveSoon(){clearTimeout(liveTimer);liveTimer=setTimeout(livePreview,700)}
 function pane(){var y=$('#admin').scrollTop;$('#pane').innerHTML=PANES[tab]();$('#admin').scrollTop=y;medList();qrArea();checklist();
  if($('#mq'))$('#mq').oninput=function(){medQ=this.value;medN=20;medList()};
- if($('#csvin'))$('#csvin').onchange=function(){if(this.files[0])csvIn(this.files[0])}}
+ if($('#csvin'))$('#csvin').onchange=function(){if(this.files[0])csvIn(this.files[0])};liveSoon()}
 function swap(a,i,d){var t=a[i];a[i]=a[i+d];a[i+d]=t}
 function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
 var ACT={
@@ -2661,18 +2718,18 @@ function openAdmin(){
  if(D.pin&&!unlocked){if($('#pinin'))return;modal('<h4>Admin PIN</h4><input id="pinin" class="mt" type="password" inputmode="numeric" aria-label="PIN"><div class="row mt"><button class="btn pri" id="pinok">Kholein</button><button class="btn" data-close>Cancel</button></div>',function(m,c){var go=function(){if(hash($('#pinin',m).value)===D.pin){unlocked=true;c();openAdmin()}else toast('Galat PIN')};$('#pinok',m).onclick=go;$('#pinin',m).onkeydown=function(e){if(e.key==='Enter')go()};$('#pinin',m).focus()});return}
  adminOn=true;$$('.back').forEach(function(b){b.remove()});
  var a=document.createElement('div');a.id='admin';
- a.innerHTML='<div class="abar"><div class="wrap row"><h3>Admin Panel</h3>'+[['save','Save','pri'],['preview','Preview','soft'],['export','Export index.html','pri'],['import','Import data',''],['dataout','Export data',''],['reset','Reset','danger'],['close','Close','']].map(function(b){return '<button class="btn sm '+b[2]+'" data-top="'+b[0]+'">'+b[1]+'</button>'}).join('')+'<input type="file" id="imp" accept=".json,application/json" hidden></div></div><div class="wrap abody"><div class="tabs">'+Object.keys(TABS).map(function(k){return '<button class="chip'+(k===tab?' on':'')+'" data-tab="'+k+'">'+TABS[k]+'</button>'}).join('')+'</div><div id="check"></div><div id="pane"></div></div>';
- document.body.appendChild(a);document.body.classList.add('adm');document.body.classList.remove('open');pane();
+ a.innerHTML='<div class="abar"><div class="wrap row"><h3>Admin Panel</h3>'+[['save','Save','pri'],['preview','Preview','soft'],['export','Export index.html','pri'],['import','Import data',''],['dataout','Export data',''],['reset','Reset','danger'],['close','Close','']].map(function(b){return '<button class="btn sm '+b[2]+'" data-top="'+b[0]+'">'+b[1]+'</button>'}).join('')+'<input type="file" id="imp" accept=".json,application/json" hidden></div></div><div class="wrap abody"><div class="warn" style="margin-top:14px"><b>Badlav kaise live hoga:</b> yahan badlav karte hi neeche Live Preview me dikhega. Save sirf is phone/browser me rakhta hai. Live website badalne ke liye <b>Export index.html</b> dabakar nayi file publish karni hogi.</div><div class="card livewrap"><div class="row"><h4 style="margin:0 auto 0 0">Live Preview</h4><button class="btn sm soft" data-dev="390">Phone</button><button class="btn sm soft" data-dev="768">Tablet</button><button class="btn sm soft" data-dev="100%">Desktop</button><button class="btn sm soft" id="livefresh">Preview refresh</button></div><iframe class="liveframe" id="liveframe" title="Website preview"></iframe></div><div class="tabs">'+Object.keys(TABS).map(function(k){return '<button class="chip'+(k===tab?' on':'')+'" data-tab="'+k+'">'+TABS[k]+'</button>'}).join('')+'</div><div id="check"></div><div id="pane"></div></div>';
+ document.body.appendChild(a);document.body.classList.add('adm');document.body.classList.remove('open');pane();$('#livefresh').onclick=livePreview;$$('[data-dev]',a).forEach(function(b){b.onclick=function(){var f=$('#liveframe');f.style.width=b.dataset.dev==='100%'?'100%':b.dataset.dev+'px';f.style.maxWidth='100%';f.style.margin='0 auto';f.style.display='block'}});livePreview();
  $('#imp').onchange=function(){var file=this.files[0],inp=this;if(!file)return;var r=new FileReader();r.onload=function(){inp.value='';var o;try{o=JSON.parse(r.result)}catch(e){}
    if(!o||!o.store||!Array.isArray(o.sections)){toast('Yeh sahi data file nahi hai');return}
    ask('Abhi ka data is file se badal jayega. Import karein?',function(){D=norm(o);dirty=true;theme();pane();save(true);toast('Data import ho gaya')},'Import')};r.readAsText(file)};
  a.addEventListener('input',function(e){var k=e.target.dataset.k;if(!k)return;var t=e.target,v=t.type==='checkbox'?t.checked:t.type==='range'?+t.value:t.value;set(k,v);
-   if(k.indexOf('theme.')===0){theme();if(t.type==='range')t.previousElementSibling.textContent='Font size ('+v+'px)'}if(k==='store.liveUrl')qrArea();checklist()});
- a.addEventListener('change',function(e){var t=e.target;if(t.dataset.photo)shrink(t.files[0],function(d){set(t.dataset.photo,d);pane()});if(t.dataset.stat!=null){D.meds[+t.dataset.stat].status=t.value;touchStock();pane()}});
+   if(k.indexOf('theme.')===0||k==='store.logoSize'){theme();if(t.type==='range')t.previousElementSibling.textContent=t.previousElementSibling.textContent.replace(/\(\d+px\)/,'('+v+'px)')}if(k==='store.liveUrl')qrArea();checklist();liveSoon()});
+ a.addEventListener('change',function(e){var t=e.target;if(t.dataset.photo)shrink(t.files[0],function(d){set(t.dataset.photo,d);theme();pane()},t.dataset.photo==='store.logo');if(t.dataset.stat!=null){D.meds[+t.dataset.stat].status=t.value;touchStock();pane()}});
  a.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
    if(b.dataset.tab){tab=b.dataset.tab;$$('[data-tab]',a).forEach(function(x){x.classList.toggle('on',x===b)});pane();return}
    if(b.dataset.top){TOP[b.dataset.top]();return}
-   if(b.dataset.act){if(ACT[b.dataset.act](b.dataset.i,b)!==false){dirty=true;pane()}}});
+   if(b.dataset.act){if(ACT[b.dataset.act](b.dataset.i,b)!==false){dirty=true;theme();pane()}}});
 }
 function closeAdmin(){var a=$('#admin');if(a)a.remove();document.body.classList.remove('adm');if(location.hash==='#admin'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}renderSite()}
 var TOP={
@@ -2687,8 +2744,9 @@ var TOP={
 function buildHTML(){
  var s=D.store,json=JSON.stringify(D).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
  var tag=function(id){return $('#'+id).textContent};
- var nos='<noscript><div style="padding:20px"><h1>'+E(s.name)+'</h1><p>'+E(s.address)+'</p><p>DL Form 20: '+E(s.dl20)+' | DL Form 21: '+E(s.dl21)+'</p><p>Licence holder: '+E(s.holder)+'</p>'+D.pharm.map(function(p){return '<p>Registered Pharmacist: '+E(p.name)+' (Reg. No. '+E(p.reg)+')</p>'}).join('')+'</div></noscript>';
- return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>'+E(s.name)+'</title>\n<meta name="description" content="'+E(s.name+' - '+s.tagline+(s.address?' | '+s.address:''))+'">\n<meta name="theme-color" content="'+D.theme.primary+'">\n<style id="font-css">'+tag('font-css')+'</style>\n<style id="app-css">'+tag('app-css')+'</style>\n</head>\n<body>\n<div id="root"></div>\n'+nos+'\n<script type="application/json" id="site-data">'+json+'<\/script>\n<script id="qr-lib">'+tag('qr-lib')+'<\/script>\n<script id="app-js">'+tag('app-js')+'<\/script>\n</body>\n</html>\n';
+ var schema={'@context':'https://schema.org','@type':'Pharmacy',name:s.name,description:s.tagline,address:s.address,telephone:s.phone,email:s.email,url:liveUrl()||undefined,image:D.store.logo||undefined,openingHours:(s.open&&s.close)?s.open+'-'+s.close:undefined};
+ var nos='<script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'<\/script><noscript><div style="padding:20px"><h1>'+E(s.name)+'</h1><p>'+E(s.address)+'</p><p>DL Form 20: '+E(s.dl20)+' | DL Form 21: '+E(s.dl21)+'</p><p>Licence holder: '+E(s.holder)+'</p>'+D.pharm.map(function(p){return '<p>Registered Pharmacist: '+E(p.name)+' (Reg. No. '+E(p.reg)+')</p>'}).join('')+'</div></noscript>';
+ return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>'+E(s.name)+'</title>\n<meta name="description" content="'+E(s.name+' - '+s.tagline+(s.address?' | '+s.address:''))+'">\n<meta property="og:title" content="'+E(s.name)+'">\n<meta property="og:description" content="'+E(s.tagline)+'">\n<meta property="og:type" content="website">\n'+(liveUrl()?'<link rel="canonical" href="'+E(liveUrl())+'">\n':'')+'<meta name="theme-color" content="'+D.theme.primary+'">\n'+(D.store.logo?'<link rel="icon" href="'+D.store.logo+'">\n':'')+'<style id="font-css">'+tag('font-css')+'</style>\n<style id="app-css">'+tag('app-css')+'</style>\n</head>\n<body>\n<div id="root"></div>\n'+nos+'\n<script type="application/json" id="site-data">'+json+'<\/script>\n<script id="qr-lib">'+tag('qr-lib')+'<\/script>\n<script id="app-js">'+tag('app-js')+'<\/script>\n</body>\n</html>\n';
 }
 
 /* ---------- start ---------- */
